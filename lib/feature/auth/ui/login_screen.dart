@@ -1,3 +1,5 @@
+import 'package:client/app/ui/components/app_text_button.dart';
+import 'package:client/app/ui/components/app_text_field.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatelessWidget{
@@ -21,36 +23,34 @@ class LoginScreen extends StatelessWidget{
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextFormField(
-                  validator: emptyValidator,
-                  maxLines: 1,
+                AppTextField(
                   controller: controllerLogin,
-                  decoration: InputDecoration(
-                    labelText: "Login",
-                    border: OutlineInputBorder()
-                  ),
+                  labelText: "login",
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
-                  validator: emptyValidator,
-                  maxLines: 1,
+                AppTextField(
+                  obscureText:true ,
                   controller: controllerPassword,
-                  decoration: InputDecoration(
-                    labelText: "Password",
-                    border: OutlineInputBorder()
-                  ),
+                  labelText: "password",
                 ),const SizedBox(height: 16),
-                  ElevatedButton(
+                  AppTextButton(
                     onPressed: () {
                       if(formKey.currentState?.validate() == true) {
                         print("OK");
                       }
                     }, 
-                    style: ButtonStyle(
-                      fixedSize: WidgetStateProperty.all<Size>(
-                        Size(double.maxFinite, 40))
-                    ),
-                    child: Text("Login"))
+                    text: "Login",
+                  ),
+                    const SizedBox(height: 16),
+                    AppTextButton(
+                      backgroudColor: Colors.blueGrey,
+                    onPressed: () {
+                      if(formKey.currentState?.validate() == true) {
+                        print("OK");
+                      }
+                    }, 
+                    text: "Registration",
+                  ),
               ],
             ),
           ),
@@ -59,11 +59,6 @@ class LoginScreen extends StatelessWidget{
     );
   }
 
-  String? emptyValidator(String? value) {
-    if(value?.isEmpty == true){
-      return "Required field";
-    }
-    return null; 
-  }
+  
 
 }
