@@ -1,6 +1,8 @@
 import 'package:client/app/ui/components/app_text_button.dart';
 import 'package:client/app/ui/components/app_text_field.dart';
+import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatelessWidget{
   LoginScreen({Key? key}) : super(key: key);
@@ -36,7 +38,8 @@ class LoginScreen extends StatelessWidget{
                   AppTextButton(
                     onPressed: () {
                       if(formKey.currentState?.validate() == true) {
-                        print("OK");
+                        //print("OK");
+                        _onTapToSignIn(context.read<AuthCubit>());
                       }
                     }, 
                     text: "Login",
@@ -59,6 +62,7 @@ class LoginScreen extends StatelessWidget{
     );
   }
 
-  
+  void _onTapToSignIn(AuthCubit authCubit) => authCubit.signIn(
+    username: controllerLogin.text, password: controllerPassword.text);
 
 }
