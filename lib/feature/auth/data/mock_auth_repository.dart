@@ -25,7 +25,6 @@ class MockAuthRepository implements AuthRepository{
     required String password, 
     required String username}) {
      return Future.delayed(Duration(seconds: 2),(){
-        throw Exception("Test");
         return UserEntity(
           email: "testEmail", 
           username: username, 
@@ -38,7 +37,7 @@ class MockAuthRepository implements AuthRepository{
   Future signUp(
     {required String password, 
     required String username, 
-    required String email
+    required String email,
     }) {
       return Future.delayed(Duration(seconds: 2),(){
         return UserEntity(

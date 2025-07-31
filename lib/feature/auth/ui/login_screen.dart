@@ -1,6 +1,7 @@
 import 'package:client/app/ui/components/app_text_button.dart';
 import 'package:client/app/ui/components/app_text_field.dart';
 import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
+import 'package:client/feature/auth/ui/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -48,9 +49,8 @@ class LoginScreen extends StatelessWidget{
                     AppTextButton(
                       backgroudColor: Colors.blueGrey,
                     onPressed: () {
-                      if(formKey.currentState?.validate() == true) {
-                        print("OK");
-                      }
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => RegisterScreen()));
                     }, 
                     text: "Registration",
                   ),
