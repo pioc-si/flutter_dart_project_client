@@ -47,6 +47,21 @@ class AuthCubit  extends HydratedCubit<AuthState>{
       addError(error, st);
     }
   }
+
+
+   Future<void> refreshToken() async {
+    final refreshToken = state.whenOrNull(authorizes: (userEntity) => 
+    userEntity.refreshToken);
+    try {
+      final UserEntity userEntity = await authRepository.refreshToken(
+        refreshToken: refreshToken);
+      emit(AuthState.authorizes(userEntity));
+
+    } catch(error, st) {
+      addError(error, st);
+    }
+  }
+  
   
   @override
   AuthState? fromJson(Map<String, dynamic> json) {
