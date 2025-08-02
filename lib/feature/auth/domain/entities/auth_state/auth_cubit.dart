@@ -24,9 +24,8 @@ class AuthCubit  extends HydratedCubit<AuthState>{
         password: password, username: username);
       emit(AuthState.authorizes(userEntity));
 
-    } catch(error) {
-      emit(AuthState.error(error));
-      rethrow;
+    }  catch(error, st) {
+      addError(error, st);
     }
   }
 
@@ -44,9 +43,8 @@ class AuthCubit  extends HydratedCubit<AuthState>{
         password: password, username: username, email: email);
       emit(AuthState.authorizes(userEntity));
 
-    } catch(error) {
-      emit(AuthState.error(error));
-      //rethrow;
+    } catch(error, st) {
+      addError(error, st);
     }
   }
   
@@ -63,6 +61,12 @@ class AuthCubit  extends HydratedCubit<AuthState>{
     return state.whenOrNull(
       authorizes: (userEntity) => AuthState.authorizes(userEntity),
     )?.toJson() ?? AuthState.notAuthorizes().toJson();
+  }
+
+  @override
+  void addError(Object error, [StackTrace? stackTrace]) {
+    emit(AuthState.error(error));
+    super.addError(error, stackTrace);
   }
 
 }
