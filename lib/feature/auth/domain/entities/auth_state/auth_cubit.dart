@@ -2,12 +2,14 @@ import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 part 'auth_state.dart';
 
 part 'auth_cubit.freezed.dart';
+part 'auth_cubit.g.dart';
 
-class AuthCubit  extends Cubit<AuthState>{
+class AuthCubit  extends HydratedCubit<AuthState>{
   AuthCubit(this.authRepository):super(AuthState.notAuthorizes());
 
   final AuthRepository authRepository;
@@ -44,6 +46,19 @@ class AuthCubit  extends Cubit<AuthState>{
       emit(AuthState.error(error));
       //rethrow;
     }
+  }
+  
+  @override
+  AuthState? fromJson(Map<String, dynamic> json) {
+    final state = AuthState.fromJson(json);
+    return state.whenOrNull(
+      authorizes: (userEntity) => AuthState.authorizes(userEntity),
+    );
+  }
+  
+  @override
+  Map<String, dynamic>? toJson(AuthState state) {
+    return state.toJson();
   }
 
 }
