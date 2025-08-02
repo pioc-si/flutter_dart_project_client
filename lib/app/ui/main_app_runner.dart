@@ -15,7 +15,7 @@ class MainAppRunner implements AppRunner {
     WidgetsFlutterBinding.ensureInitialized();
     //init app
     //init di
-    configureDependencies(env); 
+    //configureDependencies(env); 
     //init config
     
   }

@@ -42,7 +42,7 @@ class AuthCubit  extends Cubit<AuthState>{
 
     } catch(error) {
       emit(AuthState.error(error));
-      rethrow;
+      //rethrow;
     }
   }
 

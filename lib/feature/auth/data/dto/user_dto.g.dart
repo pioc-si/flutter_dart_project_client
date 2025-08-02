@@ -7,17 +7,17 @@ part of 'user_dto.dart';
 // **************************************************************************
 
 UserDto _$UserDtoFromJson(Map<String, dynamic> json) => UserDto(
-  id: json['id'],
-  username: json['username'],
-  email: json['email'],
-  accessTokend: json['accessTokend'],
-  refreshToken: json['refreshToken'],
-);
+      id: json['id'],
+      username: json['username'],
+      email: json['email'],
+      accessToken: json['accessToken'],
+      refreshToken: json['refreshToken'],
+    );
 
 Map<String, dynamic> _$UserDtoToJson(UserDto instance) => <String, dynamic>{
-  'id': instance.id,
-  'username': instance.username,
-  'email': instance.email,
-  'accessTokend': instance.accessTokend,
-  'refreshToken': instance.refreshToken,
-};
+      'id': instance.id,
+      'username': instance.username,
+      'email': instance.email,
+      'accessToken': instance.accessToken,
+      'refreshToken': instance.refreshToken,
+    };

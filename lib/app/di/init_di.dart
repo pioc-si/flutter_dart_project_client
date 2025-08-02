@@ -5,9 +5,7 @@ import 'package:injectable/injectable.dart';
 
 final locator = GetIt.instance;
 
-@InjectableInit(
-  initializerName: 'init', 
-  preferRelativeImports: true,
-  asExtension: true,
-)
-void configureDependencies(String env) => locator.init(environment: env);
+@InjectableInit()
+void initDi(String env) {
+  $initGetIt(locator,environment: env);
+}

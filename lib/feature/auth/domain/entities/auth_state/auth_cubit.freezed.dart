@@ -12,8 +12,7 @@ part of 'auth_cubit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$AuthState {
@@ -23,14 +22,16 @@ mixin _$AuthState {
     required TResult Function(UserEntity userEntity) authorizes,
     required TResult Function() waiting,
     required TResult Function(dynamic error) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? notAuthorizes,
     TResult? Function(UserEntity userEntity)? authorizes,
     TResult? Function()? waiting,
     TResult? Function(dynamic error)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? notAuthorizes,
@@ -38,21 +39,24 @@ mixin _$AuthState {
     TResult Function()? waiting,
     TResult Function(dynamic error)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_AuthStateNotAuthorized value) notAuthorizes,
     required TResult Function(_AuthStateAuthorized value) authorizes,
     required TResult Function(_AuthStateWaiting value) waiting,
     required TResult Function(_AuthStateError value) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_AuthStateNotAuthorized value)? notAuthorizes,
     TResult? Function(_AuthStateAuthorized value)? authorizes,
     TResult? Function(_AuthStateWaiting value)? waiting,
     TResult? Function(_AuthStateError value)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_AuthStateNotAuthorized value)? notAuthorizes,
@@ -60,7 +64,8 @@ mixin _$AuthState {
     TResult Function(_AuthStateWaiting value)? waiting,
     TResult Function(_AuthStateError value)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -78,17 +83,14 @@ class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 abstract class _$$AuthStateNotAuthorizedImplCopyWith<$Res> {
   factory _$$AuthStateNotAuthorizedImplCopyWith(
-    _$AuthStateNotAuthorizedImpl value,
-    $Res Function(_$AuthStateNotAuthorizedImpl) then,
-  ) = __$$AuthStateNotAuthorizedImplCopyWithImpl<$Res>;
+          _$AuthStateNotAuthorizedImpl value,
+          $Res Function(_$AuthStateNotAuthorizedImpl) then) =
+      __$$AuthStateNotAuthorizedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -96,12 +98,9 @@ class __$$AuthStateNotAuthorizedImplCopyWithImpl<$Res>
     extends _$AuthStateCopyWithImpl<$Res, _$AuthStateNotAuthorizedImpl>
     implements _$$AuthStateNotAuthorizedImplCopyWith<$Res> {
   __$$AuthStateNotAuthorizedImplCopyWithImpl(
-    _$AuthStateNotAuthorizedImpl _value,
-    $Res Function(_$AuthStateNotAuthorizedImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
+      _$AuthStateNotAuthorizedImpl _value,
+      $Res Function(_$AuthStateNotAuthorizedImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -205,10 +204,9 @@ abstract class _AuthStateNotAuthorized implements AuthState {
 
 /// @nodoc
 abstract class _$$AuthStateAuthorizedImplCopyWith<$Res> {
-  factory _$$AuthStateAuthorizedImplCopyWith(
-    _$AuthStateAuthorizedImpl value,
-    $Res Function(_$AuthStateAuthorizedImpl) then,
-  ) = __$$AuthStateAuthorizedImplCopyWithImpl<$Res>;
+  factory _$$AuthStateAuthorizedImplCopyWith(_$AuthStateAuthorizedImpl value,
+          $Res Function(_$AuthStateAuthorizedImpl) then) =
+      __$$AuthStateAuthorizedImplCopyWithImpl<$Res>;
   @useResult
   $Res call({UserEntity userEntity});
 
@@ -219,28 +217,23 @@ abstract class _$$AuthStateAuthorizedImplCopyWith<$Res> {
 class __$$AuthStateAuthorizedImplCopyWithImpl<$Res>
     extends _$AuthStateCopyWithImpl<$Res, _$AuthStateAuthorizedImpl>
     implements _$$AuthStateAuthorizedImplCopyWith<$Res> {
-  __$$AuthStateAuthorizedImplCopyWithImpl(
-    _$AuthStateAuthorizedImpl _value,
-    $Res Function(_$AuthStateAuthorizedImpl) _then,
-  ) : super(_value, _then);
+  __$$AuthStateAuthorizedImplCopyWithImpl(_$AuthStateAuthorizedImpl _value,
+      $Res Function(_$AuthStateAuthorizedImpl) _then)
+      : super(_value, _then);
 
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? userEntity = null}) {
-    return _then(
-      _$AuthStateAuthorizedImpl(
-        null == userEntity
-            ? _value.userEntity
-            : userEntity // ignore: cast_nullable_to_non_nullable
-                  as UserEntity,
-      ),
-    );
+  $Res call({
+    Object? userEntity = null,
+  }) {
+    return _then(_$AuthStateAuthorizedImpl(
+      null == userEntity
+          ? _value.userEntity
+          : userEntity // ignore: cast_nullable_to_non_nullable
+              as UserEntity,
+    ));
   }
 
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $UserEntityCopyWith<$Res> get userEntity {
@@ -275,16 +268,12 @@ class _$AuthStateAuthorizedImpl implements _AuthStateAuthorized {
   @override
   int get hashCode => Object.hash(runtimeType, userEntity);
 
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AuthStateAuthorizedImplCopyWith<_$AuthStateAuthorizedImpl> get copyWith =>
       __$$AuthStateAuthorizedImplCopyWithImpl<_$AuthStateAuthorizedImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -366,33 +355,25 @@ abstract class _AuthStateAuthorized implements AuthState {
       _$AuthStateAuthorizedImpl;
 
   UserEntity get userEntity;
-
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AuthStateAuthorizedImplCopyWith<_$AuthStateAuthorizedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$AuthStateWaitingImplCopyWith<$Res> {
-  factory _$$AuthStateWaitingImplCopyWith(
-    _$AuthStateWaitingImpl value,
-    $Res Function(_$AuthStateWaitingImpl) then,
-  ) = __$$AuthStateWaitingImplCopyWithImpl<$Res>;
+  factory _$$AuthStateWaitingImplCopyWith(_$AuthStateWaitingImpl value,
+          $Res Function(_$AuthStateWaitingImpl) then) =
+      __$$AuthStateWaitingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$AuthStateWaitingImplCopyWithImpl<$Res>
     extends _$AuthStateCopyWithImpl<$Res, _$AuthStateWaitingImpl>
     implements _$$AuthStateWaitingImplCopyWith<$Res> {
-  __$$AuthStateWaitingImplCopyWithImpl(
-    _$AuthStateWaitingImpl _value,
-    $Res Function(_$AuthStateWaitingImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
+  __$$AuthStateWaitingImplCopyWithImpl(_$AuthStateWaitingImpl _value,
+      $Res Function(_$AuthStateWaitingImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -495,10 +476,9 @@ abstract class _AuthStateWaiting implements AuthState {
 
 /// @nodoc
 abstract class _$$AuthStateErrorImplCopyWith<$Res> {
-  factory _$$AuthStateErrorImplCopyWith(
-    _$AuthStateErrorImpl value,
-    $Res Function(_$AuthStateErrorImpl) then,
-  ) = __$$AuthStateErrorImplCopyWithImpl<$Res>;
+  factory _$$AuthStateErrorImplCopyWith(_$AuthStateErrorImpl value,
+          $Res Function(_$AuthStateErrorImpl) then) =
+      __$$AuthStateErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({dynamic error});
 }
@@ -508,23 +488,20 @@ class __$$AuthStateErrorImplCopyWithImpl<$Res>
     extends _$AuthStateCopyWithImpl<$Res, _$AuthStateErrorImpl>
     implements _$$AuthStateErrorImplCopyWith<$Res> {
   __$$AuthStateErrorImplCopyWithImpl(
-    _$AuthStateErrorImpl _value,
-    $Res Function(_$AuthStateErrorImpl) _then,
-  ) : super(_value, _then);
+      _$AuthStateErrorImpl _value, $Res Function(_$AuthStateErrorImpl) _then)
+      : super(_value, _then);
 
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? error = freezed}) {
-    return _then(
-      _$AuthStateErrorImpl(
-        freezed == error
-            ? _value.error
-            : error // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-      ),
-    );
+  $Res call({
+    Object? error = freezed,
+  }) {
+    return _then(_$AuthStateErrorImpl(
+      freezed == error
+          ? _value.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+    ));
   }
 }
 
@@ -553,16 +530,12 @@ class _$AuthStateErrorImpl implements _AuthStateError {
   int get hashCode =>
       Object.hash(runtimeType, const DeepCollectionEquality().hash(error));
 
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AuthStateErrorImplCopyWith<_$AuthStateErrorImpl> get copyWith =>
       __$$AuthStateErrorImplCopyWithImpl<_$AuthStateErrorImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -643,10 +616,7 @@ abstract class _AuthStateError implements AuthState {
   factory _AuthStateError(final dynamic error) = _$AuthStateErrorImpl;
 
   dynamic get error;
-
-  /// Create a copy of AuthState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AuthStateErrorImplCopyWith<_$AuthStateErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
