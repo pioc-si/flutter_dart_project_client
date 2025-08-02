@@ -30,6 +30,8 @@ class AuthCubit  extends HydratedCubit<AuthState>{
     }
   }
 
+  void logOut() => emit(AuthState.notAuthorizes());
+
 
     Future<void> signUp({
     required String username, 
