@@ -60,7 +60,9 @@ class AuthCubit  extends HydratedCubit<AuthState>{
   
   @override
   Map<String, dynamic>? toJson(AuthState state) {
-    return state.toJson();
+    return state.whenOrNull(
+      authorizes: (userEntity) => AuthState.authorizes(userEntity),
+    )?.toJson() ?? AuthState.notAuthorizes().toJson();
   }
 
 }
