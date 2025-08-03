@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @test
 class MockAuthRepository implements AuthRepository{
   @override
-  Future gerProfile() {
+  Future getProfile() {
     throw UnimplementedError();
   }
 

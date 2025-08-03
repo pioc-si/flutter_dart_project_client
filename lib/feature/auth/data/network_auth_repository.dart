@@ -12,9 +12,13 @@ class NetworkAuthRepository implements AuthRepository{
   NetworkAuthRepository(this.dioContainer);
 
   @override
-  Future gerProfile() {
-    // TODO: implement gerProfile
-    throw UnimplementedError();
+  Future getProfile() async{
+    try {
+        final response = await dioContainer.dio.get("/auth/token/user");
+        return UserDto.fromJson(response.data["data"]).toEntity();
+    } catch (_) {
+        rethrow;
+    }
   }
 
   @override

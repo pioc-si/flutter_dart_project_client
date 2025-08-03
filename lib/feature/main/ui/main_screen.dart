@@ -15,7 +15,7 @@ class MainScreen extends StatelessWidget{
       appBar: AppBar(title: const Text("MainScreen"),
       actions: [
         IconButton(onPressed: () => 
-        context.read<AuthCubit>().refreshToken(), 
+        context.read<AuthCubit>().getProfile(), 
         icon: Icon(Icons.refresh)),
         IconButton(onPressed: () => 
         context.read<AuthCubit>().logOut(), 

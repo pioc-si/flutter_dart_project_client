@@ -31,6 +31,19 @@ class AuthCubit  extends HydratedCubit<AuthState>{
 
   void logOut() => emit(AuthState.notAuthorizes());
 
+   Future<void> getProfile() async {
+    try {
+      final UserEntity newUserEntity = await authRepository.getProfile();
+      emit(state.maybeWhen(orElse: () => state,
+      authorizes: (userEntity) => AuthState.authorizes(userEntity.copyWith(
+        email: newUserEntity.email,
+        username: newUserEntity.username)),));
+
+    } catch(error, st) {
+      addError(error, st);
+    }
+  }
+
 
     Future<void> signUp({
     required String username, 

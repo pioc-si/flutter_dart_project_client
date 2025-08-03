@@ -12,7 +12,7 @@ abstract class AuthRepository {
     required String username,
   });
 
-  Future<dynamic> gerProfile( );
+  Future<dynamic> getProfile( );
 
   Future<dynamic> userUpdate({
     String? username,
