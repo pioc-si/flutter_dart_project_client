@@ -2,6 +2,7 @@ import 'package:client/app/domain/app_api.dart';
 import 'package:client/feature/auth/data/dto/user_dto.dart';
 import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: AuthRepository)
@@ -22,9 +23,14 @@ class NetworkAuthRepository implements AuthRepository{
   }
 
   @override
-  Future passwordUpdate({required String oldPassword, required String newPassword}) {
-    // TODO: implement passwordUpdate
-    throw UnimplementedError();
+  Future<String> passwordUpdate({required String oldPassword, required String newPassword}) async {
+      try {
+        final Response response = await api.passwordUpdate(
+         newPassword:newPassword, oldPassword: oldPassword);
+        return response.data["message"];
+    } catch (_) {
+        rethrow;
+    }
   }
 
   @override

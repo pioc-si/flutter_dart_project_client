@@ -1,5 +1,6 @@
 import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
+import 'package:client/feature/auth/domain/error_entity/error_entity.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -75,6 +76,26 @@ class AuthCubit  extends HydratedCubit<AuthState>{
         email: newUserEntity.email,
         username: newUserEntity.username)),));
         _updateUserState(AsyncSnapshot.withData(ConnectionState.done, "Succesful updating data"));
+
+    } catch(error) {
+      _updateUserState(AsyncSnapshot.withError(ConnectionState.done, error));
+    }
+  }
+
+    Future<void> passwordUpdate(
+         {required String oldPassword, 
+          required String newPassword,}
+  ) async {
+    try {
+      _updateUserState(AsyncSnapshot.waiting());
+      await Future.delayed(Duration(seconds: 1));
+      if(newPassword.trim().isEmpty == true){
+        throw ErrorEntity(message: "New password is empty");
+      }
+      final message = await authRepository.passwordUpdate(
+        newPassword: newPassword, oldPassword: oldPassword);
+
+        _updateUserState(AsyncSnapshot.withData(ConnectionState.done, message));
 
     } catch(error) {
       _updateUserState(AsyncSnapshot.withError(ConnectionState.done, error));

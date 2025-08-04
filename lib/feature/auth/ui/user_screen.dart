@@ -68,7 +68,13 @@ class UserScreen extends StatelessWidget{
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  TextButton(onPressed: () {}, child: Text("Update password")),
+                  TextButton(onPressed: () {
+                    showDialog(
+                      context: context, 
+                      builder: (context) => _UserUpdatePasswordDialog(),
+                       );
+                    
+                  }, child: Text("Update password")),
                   TextButton(onPressed: () {
                     showDialog(
                       context: context, 
@@ -121,6 +127,53 @@ class _UserUpdateDialogState extends State<_UserUpdateDialog> {
                 Navigator.pop(context);
                 context.read<AuthCubit>().userUpdate(email: emailController.text,
                 username: usernameController.text);
+              }, text: "Apply"),
+            ],
+          ),
+        )
+      ],
+    );
+  }
+}
+
+
+
+class _UserUpdatePasswordDialog extends StatefulWidget{
+  const _UserUpdatePasswordDialog({super.key});
+
+  @override
+  State<_UserUpdatePasswordDialog> createState() => _UserUpdatePasswordDialogState();
+}
+
+class _UserUpdatePasswordDialogState extends State<_UserUpdatePasswordDialog> {
+  final newController = TextEditingController();
+  final oldController = TextEditingController();
+
+  @override
+  void dispose() {
+    newController.dispose();
+    oldController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SimpleDialog(
+
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              AppTextField(controller: oldController, labelText: "old password"),
+              SizedBox(height: 16,),
+              AppTextField(controller: newController, labelText: "new password"),
+              SizedBox(height: 16,),
+              AppTextButton(onPressed: () { 
+                Navigator.pop(context);
+                context.read<AuthCubit>().passwordUpdate(
+                  newPassword: newController.text,
+                oldPassword: oldController.text);
               }, text: "Apply"),
             ],
           ),

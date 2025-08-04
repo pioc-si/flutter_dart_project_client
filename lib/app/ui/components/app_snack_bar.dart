@@ -22,12 +22,7 @@ abstract class AppSnackBar {
   }
 
   static void clearSnackBars(BuildContext context){
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        duration: const Duration(seconds: 5),
-        content: SingleChildScrollView(
-        child: Text(maxLines: 5, message),
-      )));
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
   }
 
 
