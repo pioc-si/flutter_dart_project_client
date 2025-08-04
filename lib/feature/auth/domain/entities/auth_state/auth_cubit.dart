@@ -1,5 +1,6 @@
 import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -35,22 +36,35 @@ class AuthCubit  extends HydratedCubit<AuthState>{
 
    Future<void> getProfile() async {
     try {
+      _updateUserState(AsyncSnapshot.waiting());
       final UserEntity newUserEntity = await authRepository.getProfile();
       emit(state.maybeWhen(orElse: () => state,
       authorizes: (userEntity) => AuthState.authorizes(userEntity.copyWith(
         email: newUserEntity.email,
         username: newUserEntity.username)),));
+         _updateUserState(AsyncSnapshot.withData(ConnectionState.done, "Succesful get profile"));
 
-    } catch(error, st) {
-      addError(error, st);
-    }
+    } catch(error) {
+      _updateUserState(AsyncSnapshot.withError(ConnectionState.done, error));
+     }
   }
+
+   void _updateUserState(AsyncSnapshot asyncSnapshot) {
+     emit(state.maybeWhen(orElse: () => state,
+     authorizes: (userEntity) {
+       return AuthState.authorizes(userEntity.copyWith(
+         userState: asyncSnapshot));
+     }
+     ));
+   }
 
   Future<void> userUpdate(
          {String? username, 
           String? email,}
   ) async {
     try {
+      _updateUserState(AsyncSnapshot.waiting());
+      await Future.delayed(Duration(seconds: 1));
        final bool isEmptyEmail = email?.trim().isEmpty == true;
        final bool isEmptyUsername = username?.trim().isEmpty == true;
 
@@ -60,9 +74,10 @@ class AuthCubit  extends HydratedCubit<AuthState>{
       authorizes: (userEntity) => AuthState.authorizes(userEntity.copyWith(
         email: newUserEntity.email,
         username: newUserEntity.username)),));
+        _updateUserState(AsyncSnapshot.withData(ConnectionState.done, "Succesful updating data"));
 
-    } catch(error, st) {
-      addError(error, st);
+    } catch(error) {
+      _updateUserState(AsyncSnapshot.withError(ConnectionState.done, error));
     }
   }
 
