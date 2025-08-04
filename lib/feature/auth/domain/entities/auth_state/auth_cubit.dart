@@ -46,6 +46,26 @@ class AuthCubit  extends HydratedCubit<AuthState>{
     }
   }
 
+  Future<void> userUpdate(
+         {String? username, 
+          String? email,}
+  ) async {
+    try {
+       final bool isEmptyEmail = email?.trim().isEmpty == true;
+       final bool isEmptyUsername = username?.trim().isEmpty == true;
+
+      final UserEntity newUserEntity = await authRepository.userUpdate(
+        email: isEmptyEmail?null:email, username: isEmptyUsername?null:username);
+      emit(state.maybeWhen(orElse: () => state,
+      authorizes: (userEntity) => AuthState.authorizes(userEntity.copyWith(
+        email: newUserEntity.email,
+        username: newUserEntity.username)),));
+
+    } catch(error, st) {
+      addError(error, st);
+    }
+  }
+
 
     Future<void> signUp({
     required String username, 
