@@ -24,7 +24,7 @@ class _GlobalProviders extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(providers: [
-      BlocProvider(create: (context) => AuthCubit(locator<AuthRepository>()),
+      BlocProvider(create: (context) => locator.get<AuthCubit>(),
       )
     ], child: child);
   }
