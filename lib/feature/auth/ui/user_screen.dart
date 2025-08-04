@@ -1,7 +1,10 @@
+import 'package:client/app/di/init_di.dart';
 import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../app/domain/app_api.dart';
 
 class UserScreen extends StatelessWidget{
   @override
@@ -45,7 +48,11 @@ class UserScreen extends StatelessWidget{
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   TextButton(onPressed: () {}, child: Text("Update password")),
-                  TextButton(onPressed: () {}, child: Text("Update data"))
+                  TextButton(onPressed: () {
+                    locator.get<AppApi>().userUpdate(
+                      email: "testtest"
+                    );
+                  }, child: Text("Update data"))
                 ],
               )
             ],),
