@@ -2,6 +2,7 @@ import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
 import 'package:client/feature/auth/ui/user_screen.dart';
+import 'package:client/feature/posts/ui/post_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -21,11 +22,6 @@ class MainScreen extends StatelessWidget{
         icon: Icon(Icons.account_box)),
         
       ],),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children:const [
-          
-        ],
-      ));
+      body: PostList());
   }
 }

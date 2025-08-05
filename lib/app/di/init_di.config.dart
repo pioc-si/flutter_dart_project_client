@@ -12,6 +12,8 @@ import '../../feature/auth/data/mock_auth_repository.dart' as _i6;
 import '../../feature/auth/data/network_auth_repository.dart' as _i10;
 import '../../feature/auth/domain/entities/auth_repository.dart' as _i5;
 import '../../feature/auth/domain/entities/auth_state/auth_cubit.dart' as _i9;
+import '../../feature/posts/data/net_post_repo.dart' as _i12;
+import '../../feature/posts/domain/post_repo.dart' as _i11;
 import '../data/dio_app_api.dart' as _i8;
 import '../data/main_app_config.dart' as _i4;
 import '../domain/app_api.dart' as _i7;
@@ -55,5 +57,6 @@ _i1.GetIt $initGetIt(
     () => _i10.NetworkAuthRepository(get<_i7.AppApi>()),
     registerFor: {_prod},
   );
+  gh.factory<_i11.PostRepo>(() => _i12.NetPostRepo(get<_i7.AppApi>()));
   return get;
 }
