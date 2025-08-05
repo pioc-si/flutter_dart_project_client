@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:client/feature/posts/domain/post_repo.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,9 +14,22 @@ part 'post_cubit.g.dart';
 
 
 class PostCubit extends HydratedCubit<PostState>{
-  PostCubit(this.repo) : super(PostState(asyncSnapshot: AsyncSnapshot.nothing()));
+  PostCubit(this.repo, this.authCubit) 
+  : super(PostState(asyncSnapshot: AsyncSnapshot.nothing())){
+    authSub = authCubit.stream.listen((event) {
+      event.mapOrNull(
+        authorizes: (value) => fetchPosts(),
+        notAuthorizes: (value) => logOut(),
+      );
+    });
+  }
 
   final PostRepo repo;
+  final AuthCubit authCubit;
+  late final StreamSubscription authSub; 
+
+
+  
 
   Future<void> fetchPosts() async {
     await repo.fetchPosts().then((value) {
@@ -24,6 +40,12 @@ class PostCubit extends HydratedCubit<PostState>{
     }).catchError((error) {
       addError(error);
     });
+  }
+
+  void logOut(){
+    emit(state
+    .copyWith(asyncSnapshot: AsyncSnapshot.nothing(), 
+    postList: []));
   }
 
   @override
@@ -41,5 +63,12 @@ class PostCubit extends HydratedCubit<PostState>{
   @override
   Map<String, dynamic>? toJson(PostState state) {
    return state.toJson();
+  }
+
+
+  @override
+  Future<void> close() {
+    authSub.cancel();
+    return super.close();
   }
 }

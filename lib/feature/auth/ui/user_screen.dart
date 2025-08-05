@@ -6,6 +6,7 @@ import 'package:client/app/ui/components/app_text_field.dart';
 import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
 import 'package:client/feature/auth/domain/error_entity/error_entity.dart';
+import 'package:client/feature/posts/domain/state/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,12 +16,14 @@ class UserScreen extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text ("Profile page",),
+      appBar: AppBar(
+        title: const Text ("Profile page",),
       actions: [
         IconButton(
           onPressed: () {
           Navigator.pop(context);
           context.read<AuthCubit>().logOut();
+          context.read<PostCubit>().logOut();
         } , 
         icon: Icon(Icons.exit_to_app))
       ],

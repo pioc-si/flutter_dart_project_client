@@ -28,7 +28,8 @@ class _GlobalProviders extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(providers: [
       BlocProvider(create: (context) => locator.get<AuthCubit>(),),
-      BlocProvider(create: (context) => PostCubit(locator.get<PostRepo>())
+      BlocProvider(create: (context) => PostCubit(locator.get<PostRepo>(),
+      locator.get<AuthCubit>())
       ..fetchPosts(),
       )
     ], child: child);
