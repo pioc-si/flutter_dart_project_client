@@ -40,4 +40,13 @@ class NetPostRepo implements PostRepo{
     }
   }
   
+  @override
+  Future deletePost(String id) async {
+    try{
+        await api.deletePost(id);
+    }catch(_){
+      rethrow;
+    }
+  }
+  
 }

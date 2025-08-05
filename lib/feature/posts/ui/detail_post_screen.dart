@@ -5,6 +5,7 @@ import 'package:client/feature/auth/domain/error_entity/error_entity.dart';
 import 'package:client/feature/posts/domain/entity/post/post_entity.dart';
 import 'package:client/feature/posts/domain/post_repo.dart';
 import 'package:client/feature/posts/domain/state/detail_post/detail_post_cubit.dart';
+import 'package:client/feature/posts/domain/state/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,7 +20,7 @@ class DetailPostScreen extends StatelessWidget{
   Widget build(BuildContext context) {
    return BlocProvider(create: (context) => 
    DetailPostCubit(locator.get<PostRepo>(), id)
-   ..fetchPosts(),
+   ..fetchPost(),
    child: _DetailPostView(),
    );
   }
@@ -31,26 +32,44 @@ class _DetailPostView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          IconButton(onPressed: () => {
+              context.read<DetailPostCubit>().deletePost()
+              .then((_) {
+                context.read<PostCubit>().fetchPosts();
+                Navigator.of(context).pop();
+              }),
+          }, icon: Icon(Icons.delete),)
+        ],
+      ),
       body: BlocConsumer<DetailPostCubit, DetailPostState>(
         builder: (context, state){
+
+          if(state.asyncSnapshot.connectionState == ConnectionState.waiting){
+            return AppLoader();
+          }
+
           if(state.postEntity != null) {
               return _DetailPostItem(
             postEntity: state.postEntity!,);
           }
-          if(state.asyncSnapshot.connectionState == ConnectionState.waiting){
-            return AppLoader();
-          }
+          
           return Center(
             child: Text("Error data"),
           );
          },
         listener: (context, state){
+          if(state.asyncSnapshot.hasData){
+            AppSnackBar.showSnackBarWithMessage(
+              context, state.asyncSnapshot.data.toString());
+          }
           if(state.asyncSnapshot.hasError){
             AppSnackBar.showSnackBarWithError(
               context, ErrorEntity.fromException(state.asyncSnapshot.error));
               Navigator.of(context).pop();
           }
+          
         },
       
       ),

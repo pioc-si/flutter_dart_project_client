@@ -16,13 +16,27 @@ class DetailPostCubit extends Cubit<DetailPostState> {
   final String id;
 
 
-    Future<void> fetchPosts() async {
+    Future<void> fetchPost() async {
     emit(state.copyWith(asyncSnapshot: AsyncSnapshot.waiting()));
     await Future.delayed(Duration(seconds: 1));
     await postRepo.fetchPost(id).then((value) {
       emit(state.copyWith(
         postEntity: value,
-        asyncSnapshot: AsyncSnapshot.withData(ConnectionState.done, true)));
+        asyncSnapshot: AsyncSnapshot.withData(
+          ConnectionState.done, "Successful get post")));
+    }).catchError((error) {
+      addError(error);
+    });
+  }
+
+
+    Future<void> deletePost() async {
+    emit(state.copyWith(asyncSnapshot: AsyncSnapshot.waiting()));
+    await Future.delayed(Duration(seconds: 1));
+    await postRepo.deletePost(id).then((value) {
+      emit(state.copyWith(
+        asyncSnapshot: AsyncSnapshot.withData(
+          ConnectionState.done, "Successful delete post")));
     }).catchError((error) {
       addError(error);
     });
