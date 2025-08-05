@@ -1,4 +1,5 @@
 import 'package:client/app/domain/app_api.dart';
+import 'package:client/feature/posts/domain/entity/post/post_entity.dart';
 import 'package:client/feature/posts/domain/post_repo.dart';
 import 'package:injectable/injectable.dart';
 
@@ -24,6 +25,16 @@ class NetPostRepo implements PostRepo{
      try{
         final response = await api.createPost(args);
         return response.data["message"];
+    }catch(_){
+      rethrow;
+    }
+  }
+  
+  @override
+  Future<PostEntity> fetchPost(String id) async {
+    try{
+        final response = await api.fetchPost(id);
+        return PostEntity.fromJson(response.data["data"]);
     }catch(_){
       rethrow;
     }
