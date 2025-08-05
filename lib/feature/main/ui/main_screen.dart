@@ -1,3 +1,4 @@
+import 'package:client/app/ui/components/app_dialog.dart';
 import 'package:client/feature/auth/domain/entities/auth_repository.dart';
 import 'package:client/feature/auth/domain/entities/auth_state/auth_cubit.dart';
 import 'package:client/feature/auth/domain/entities/user_entity/user_entity.dart';
@@ -16,7 +17,23 @@ class MainScreen extends StatelessWidget{
     return Scaffold(
       appBar: AppBar(title: const Text("MainScreen"),
       actions: [
-        IconButton(onPressed: () => Navigator
+        IconButton(
+          onPressed: () {
+            showDialog(
+              context: context, 
+            builder: (context) => AppDialog(
+              val1: "name",
+               val2: "content", 
+            onPressed: (v1,v2){
+                //create post
+            },
+              
+            ),
+            );
+          }, 
+        icon: Icon(Icons.email)),
+        IconButton(
+          onPressed: () => Navigator
         .push(context, MaterialPageRoute(builder: (context) => UserScreen(),
         )), 
         icon: Icon(Icons.account_box)),
