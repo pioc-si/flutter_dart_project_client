@@ -9,6 +9,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 @Singleton(as: AppApi)
 class DioAppApi implements AppApi{
     late final Dio dio;
+    late final Dio dioTokens;
 
   DioAppApi(AppConfig appConfig) {
     final options = BaseOptions(
@@ -16,7 +17,11 @@ class DioAppApi implements AppApi{
       connectTimeout: 15000,
     );
     dio = Dio(options);
-    if (kDebugMode) dio.interceptors.add(PrettyDioLogger());
+    dioTokens = Dio(options);
+    if (kDebugMode) {
+       dio.interceptors.add(AuthInterceptor());
+        dioTokens.interceptors.add(AuthInterceptor());
+    }
     dio.interceptors.add(AuthInterceptor());
   }
 
@@ -43,7 +48,7 @@ class DioAppApi implements AppApi{
   @override
   Future<Response> refreshToken({String? refreshToken}) {
     try {
-        return dio.post("/auth/token/$refreshToken");
+        return dioTokens.post("/auth/token/$refreshToken");
     } catch (_) {
         rethrow;
     }
@@ -98,7 +103,7 @@ class DioAppApi implements AppApi{
   
   @override
   Future fetch(RequestOptions requestOptions) {
-    return dio.fetch(requestOptions);
+    return dioTokens.fetch(requestOptions);
   }
   
   @override
