@@ -9,19 +9,24 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import '../entity/post/post_entity.dart';
 
 part 'post_state.dart';
+part 'post_event.dart';
 part 'post_cubit.freezed.dart';
-part 'post_cubit.g.dart';
 
 
-class PostCubit extends HydratedCubit<PostState>{
-  PostCubit(this.repo, this.authCubit) 
+
+class PostBloc extends Bloc<PostEvent,PostState>{
+  PostBloc(this.repo, this.authCubit) 
   : super(PostState(asyncSnapshot: AsyncSnapshot.nothing())){
     authSub = authCubit.stream.listen((event) {
       event.mapOrNull(
-        authorizes: (value) => fetchPosts(),
-        notAuthorizes: (value) => logOut(),
+        authorizes: (value) => add(PostEvent.fetch()),
+        notAuthorizes: (value) => add(PostEvent.logout()),
       );
     });
+
+  on<_PostEventFetch>(fetchPosts);
+  on<_PostEventCreate>(createPost);
+  on<_PostEventLogout>(logOut);
   }
 
   final PostRepo repo;
@@ -31,47 +36,33 @@ class PostCubit extends HydratedCubit<PostState>{
 
   
 
-  Future<void> fetchPosts() async {
-    emit(state.copyWith(asyncSnapshot: AsyncSnapshot.waiting()));
-    await repo.fetchPosts().then((value) {
+  Future<void> fetchPosts(PostEvent event, Emitter emitter) async {
+    emitter(state.copyWith(asyncSnapshot: AsyncSnapshot.waiting()));
+    await repo.fetchPosts(state.fetchLimit, state.offset).then((value) {
       final Iterable iterable = value;
-      emit(state.copyWith(
+      emitter(state.copyWith(
         postList: iterable.map((e) => PostEntity.fromJson(e)).toList(),
         asyncSnapshot: AsyncSnapshot.withData(ConnectionState.done, true)));
     }).catchError((error) {
-      addError(error);
+
+
+      stateError(error, emitter);
     });
   }
 
-  Future<void> createPost(Map args) async {
-    await repo.createPost(args).then((value) {
-      fetchPosts();
+
+
+
+  Future<void> createPost(PostEvent event, Emitter emitter) async {
+    await repo.createPost((event as _PostEventCreate).args).then((value) {
+      this.add(PostEvent.fetch());
     }).catchError((error) {
-      addError(error);
+      stateError(error, emitter);
     });
   }
 
-  void logOut(){
-    emit(state
-    .copyWith(asyncSnapshot: AsyncSnapshot.nothing(), 
-    postList: []));
-  }
-
-  @override
-  void addError(Object error, [StackTrace? stackTrace]) {
-    emit(state.copyWith(
-      asyncSnapshot: AsyncSnapshot.withError(ConnectionState.done, error)));
-    super.addError(error, stackTrace);
-  }
-  
-  @override
-  PostState? fromJson(Map<String, dynamic> json) {
-    return PostState.fromJson(json);
-  }
-  
-  @override
-  Map<String, dynamic>? toJson(PostState state) {
-   return state.toJson();
+  void logOut(PostEvent event, Emitter emitter){
+    emitter(PostState());
   }
 
 
@@ -80,4 +71,11 @@ class PostCubit extends HydratedCubit<PostState>{
     authSub.cancel();
     return super.close();
   }
+
+  void stateError(Object error, Emitter emitter) {
+        emitter(state.copyWith(
+      asyncSnapshot: AsyncSnapshot.withError(ConnectionState.done, error)));
+    addError(error);
+  }
+
 }
