@@ -37,11 +37,18 @@ class PostBloc extends Bloc<PostEvent,PostState>{
   
 
   Future<void> fetchPosts(PostEvent event, Emitter emitter) async {
+    if(state.asyncSnapshot?.connectionState == ConnectionState.waiting) return; 
+
     emitter(state.copyWith(asyncSnapshot: AsyncSnapshot.waiting()));
     await repo.fetchPosts(state.fetchLimit, state.offset).then((value) {
+       
       final Iterable iterable = value;
+      final fetchedList = iterable.map((e) => PostEntity.fromJson(e)).toList();
+      final mergedList = [...state.postList, ...fetchedList];
+
       emitter(state.copyWith(
-        postList: iterable.map((e) => PostEntity.fromJson(e)).toList(),
+        offset: state.offset + fetchedList.length,
+        postList: mergedList,
         asyncSnapshot: AsyncSnapshot.withData(ConnectionState.done, true)));
     }).catchError((error) {
 
